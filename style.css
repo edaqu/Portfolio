@@ -559,7 +559,59 @@ body {
 }
 
 
+/* About photo */
+.about .about-container > img {
+  display: block;
+  width: clamp(7rem, 16vw, 12rem);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
 
+/* Project photos follow the width of their cards */
+.projects .project-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.projects .project-card > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Experience photo */
+.experience .experience-info > img {
+  display: block;
+  width: min(100%, 18rem);
+  height: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .about .about-container,
+  .about .info-box {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .about .about-container > img {
+    width: min(50vw, 10rem);
+  }
+
+  .experience .experience-info > img {
+    width: min(70vw, 15rem);
+  }
+
+  .projects .project-card {
+    padding: 1.25rem;
+  }
+}
 
 
 
