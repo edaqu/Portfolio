@@ -246,4 +246,49 @@
       width: min(70vw, 15rem);
     }
   }
+  .about .btn-group,
+.projects .btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  max-width: 100%;
+}
+
+.about .btn-group .btn,
+.projects .btn-group .btn,
+#contact-form .btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .5rem 1rem;
+  text-align: center;
+  white-space: normal;
+}
+
+.projects .btn-group {
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .about .btn-group {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .about .btn-group,
+  .projects .btn-group {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .about .btn-group .btn,
+  .projects .btn-group .btn,
+  #contact-form .btn {
+    width: 100%;
+  }
+}
 </style>
