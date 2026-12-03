@@ -29,3 +29,32 @@ emailjs.send(serviceID,templateID,params)
 
 }
 
+const portfolioMenuButton = document.getElementById('menu-icon');
+const portfolioNav = document.getElementById('portfolio-nav');
+const portfolioMobileLayout = window.matchMedia('(max-width: 767px)');
+
+function setPortfolioMenu(open) {
+  portfolioNav.classList.toggle('is-open', open);
+  portfolioMenuButton.setAttribute('aria-expanded', String(open));
+}
+
+portfolioMenuButton.addEventListener('click', () => {
+  const isOpen = portfolioMenuButton.getAttribute('aria-expanded') === 'true';
+  setPortfolioMenu(!isOpen);
+});
+
+portfolioNav.addEventListener('click', (event) => {
+  if (event.target.closest('a')) {
+    setPortfolioMenu(false);
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && portfolioNav.classList.contains('is-open')) {
+    setPortfolioMenu(false);
+    portfolioMenuButton.focus();
+  }
+});
+
+portfolioMobileLayout.addEventListener('change', () => setPortfolioMenu(false));
+
